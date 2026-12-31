@@ -1,0 +1,220 @@
+<main>
+  <article>
+    <h1>{{ title() }}</h1>
+    <p>Instala Angular, crea tu primer componente y construye una lista de tareas.</p>
+
+    <nav aria-label="Índice del tutorial">
+      <ul>
+        <li><a href="#introduccion">Introducción</a></li>
+        <li><a href="#que-es-angular">¿Qué es Angular?</a></li>
+        <li><a href="#para-que-sirve">¿Para qué sirve?</a></li>
+        <li><a href="#instalacion">¿Cómo instalar Angular?</a></li>
+        <li><a href="#cli-crear-proyecto">Usar la CLI para crear un proyecto</a></li>
+        <li><a href="#hello-world">Nuestro "Hello World"</a></li>
+        <li><a href="#usando-el-framework">Utilización del framework. Creando nuestro propio componente</a></li>
+        <li><a href="#demo">Demostración</a></li>
+      </ul>
+    </nav>
+
+    <section id="introduccion">
+      <h2>Introducción</h2>
+      <p>En este tutorial vamos a aprende qué es Angular, para qué sirve, también veremos cómo se instala, y por último, un pequeño tutorial para hacer el típico Hello World de Angular. Esta demo funciona sin una base de datos ni variables de entorno propias. Se usará Angular 22, ya que es compatible con la versión de Node instalada (26).</p>
+    </section>
+
+    <section id="que-es-angular">
+      <h2>¿Qué es Angular?</h2>
+      <p>Angular es un framework de desarrollo web frontend de código abierto, está mantenido por Google y además, está basado en TypeScript. Fue concebido para crear aplicaciones web escalables.</p>
+      <p>Características:</p>
+      <ul>
+        <li>Arquitectura por componentes: cada elemento de la interfaz junta su lógica en TypeScript, su plantilla HTML y sus estilos.</li>
+        <li>Ecosistema “todo incluido”: trae de serie enrutamiento, formularios, inyección de dependencias, clientes HTTP, cli, herramientas de testing etc.  </li>
+        <li>Reactividad: permite actualizar solo que parte de la página debe cambiar sin necesidad de refrescar toda la página.  </li>
+        <li>Lazy loading: si una web tiene por ejemplo 20 secciones, no las descarga todas nada más entrar, Angular solo entrega lo necesario y descarga el resto de secciones únicamente cuando se necesita, de esta forma la web carga mucho más rápido.  </li>
+      </ul>
+      <p>Ojo: Angular no es AngularJS. AngularJS se lanzó en 2009 y fue la primera generación en JavaScript, mientras que Angular fue lanzado en 2016 como una reescritura completa.</p>
+    </section>
+
+    <section id="para-que-sirve">
+      <h2>¿Para qué sirve?</h2>
+      <p>Encaja muy bien en paneles de gestión, intranets, banca o aplicaciones empresariales grandes, sin embargo, se queda grande para webs estáticas, blogs o proyectos muy pequeños.</p>
+      <p>En desarrollo web, crear una aplicación compleja únicamente con JavaScript, puede traer muchos problemas de organización, mantenimiento o escalabilidad, usando un framework, obtenemos una estructura común para desarrollar de forma más eficiente.</p>
+      <p>Angular nos permite organizar bien el código, reutilizar componentes, y, además tiene herramientas integradas para las pruebas. Todo esto hace que podamos reducir los errores y tengamos mayor facilidad para trabajar en equipo.</p>
+    </section>
+
+    <section id="instalacion">
+      <h2>¿Cómo instalar Angular?</h2>
+      <h3>Componentes necesarios</h3>
+      <p>Primero necesitamos Node.js y npm, es posible que ya los tengamos instalados, así que vamos a comprobar si ya lo están:</p>
+      <pre><code>node --version
+npm --version</code></pre>
+      <p>En nuestro caso ya están instalados:</p>
+      <figure>
+        <img src="capturas/01_versiones-node-npm.png"
+             alt="Terminal con Node.js 26.15.0 y npm 11.21.3" />
+        <figcaption>Versiones instaladas en el equipo de ejemplo.</figcaption>
+      </figure>
+      <p>Si no los tienes instalados, puedes descargarlos desde el sitio web de <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node</a>. Instalando Node, se instalará también npm</p>
+      <ul>
+        <li>En el caso de macOS, podemos descargar un instalador .pkg</li>
+        <li>En el caso de Windows, podemos descargar un instalador .msi o un zip</li>
+      </ul>
+      <p>Una vez instalado Node, volvemos a comprobar en la terminal si ya están disponibles:</p>
+      <pre><code>node --version
+npm --version</code></pre>
+      
+      <h3>Instalación de Angular CLI</h3>
+      <p>Ahora vamos a instalar Angular CLI, abrimos la terminal y ejecutamos:</p>
+      <pre><code [textContent]="ejemplos.instalarCli"></code></pre>
+      <p>-g instala la herramienta de forma global para que pueda usarse desde cualquier carpeta.</p>
+      
+      <h3>Comprobamos que funciona</h3>
+      <p>De nuevo en la terminal:</p>
+      <pre><code>ng version</code></pre>
+      <p>y veremos algo como esto:</p>
+      <figure>
+        <img src="capturas/02_version-angular-cli.png"
+             alt="Terminal con Angular CLI 22.2.0" />
+        <figcaption>Versión de Angular CLI instalada en el equipo de ejemplo.</figcaption>
+      </figure>
+    </section>
+
+    <section id="cli-crear-proyecto">
+      <h2>Usar la CLI para crear un proyecto</h2>
+      <p>Hemos creado un repositorio en GigHub (solo .gitignore y LICENSE), ahora desde la terminal navegamos a esa carpeta e iniciamos un proyecto angular nuevo:</p>
+      <pre><code>ng new tutorial-angular --skip-git --package-manager=npm --style=css --routing=false --ssr=false --ai-config=none --interactive=false</code></pre>
+      <p>Estas opciones significan:</p>
+      <ul>
+        <li><code>--skip-git</code>: Omite la inicialización de un repositorio Git</li>
+        <li><code>--package-manager=npm</code>: Utiliza npm como gestor de paquetes</li>
+        <li><code>--style=css</code>: Genera archivos CSS para los estilos</li>
+        <li><code>--routing=false</code>: Genera una sola página, como estamos haciendo un tutorial interactivo, de momento no necesitamos más</li>
+        <li><code>--ssr=false</code>: Desactiva la configuración de renderizado en servidor</li>
+        <li><code>--ai-config=none</code>: No genera configuración para asistentes de IA</li>
+        <li><code>--interactive=false</code>: Para el resto de opciones, usa false por defecto</li>
+      </ul>
+      <p>Al ejecutar el comando, nos preguntará si queremos habilitar el auto completado y si queremos enviar datos de uso anónimos, en mi caso, he respondido sí a la primera y No a la segunda.</p>
+      <p>Justo después instalará todas las dependencias, cuando termine, entramos a la carpeta que acaba de crear y arrancamos el servidor de desarrollo:</p>
+      <pre><code>cd tutorial-angular
+npm start</code></pre>
+      <p>La terminal nos dará una url, entramos en ella, y si aparece la pantalla inicial de Angular, el proyecto estará creado y funcionando en local.</p>
+      <figure>
+        <img src="capturas/03_app_running.png"
+             alt="Terminal con Angular corriendo" />
+        <figcaption>Aplicación online con la url en local a la que podemos acceder.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/04_pagina_ejemplo.png"
+             alt="Web Angular por defecto" />
+        <figcaption>Página de ejemplo de la aplicación Angular.</figcaption>
+      </figure>
+    </section>
+
+    <section id="hello-world">
+      <h2>Nuestro "Hello World"</h2>
+      <p>Vamos a abrir el fichero <code>app.html</code> que está en <code>tutorial-angular/src/app/app.html</code> y vamos a sustituir todo lo que hay dentro de la etiqueta <code>main</code> por esto:  </p>
+      <pre><code [textContent]="ejemplos.holaMundo"></code></pre>
+      <p>Si hemos dejado activo npm start, en cuanto guardemos el archivo, la web debería refrescarse automáticamente y veremos algo así:</p>
+      <figure>
+        <img src="capturas/05_hello_world.png"
+             alt="Resultado de nuestro Hello World" />
+        <figcaption>Resultado de nuestro Hello World.</figcaption>
+      </figure>
+
+      <h3>Vale, pero ¿qué ha pasado aquí?</h3>
+      <p>Si vamos al index.html, veremos la etiqueta <code>app-root</code>, donde Angular muestra el contenido principal, además, en <code>app.ts</code>, veremos que se define ese componente principal apuntando a <code>app.html</code>:</p>
+      <pre><code [textContent]="ejemplos.componentePrincipal"></code></pre>
+      <p>Si nos fijamos en la última línea, vemos que se está haciendo una interpolación de <code>title</code> sustituyendo por <code>tutorial-angular</code>. Si cambiamos este valor, se actualizará también el texto que hemos puesto en la etiqueta <code>p</code>> en el <code>app.html</code>. Hagamos la prueba, cambiando el valor <code>tutorial-angular</code> por <code>interporlación de título</code>:</p>
+      <figure>
+        <img src="capturas/06_interp_titulo.png"
+             alt="Resultado de nuestra interpolación de título" />
+        <figcaption>Resultado de nuestra interpolación de título.</figcaption>
+      </figure>
+
+      <h3>Los test ahora van a fallar</h3>
+      <p>Como hemos comentado al principio, Angular nos permite tener test y ejecutarlos. Al cambiar el contenido de <code>app.hml</code> hemos hecho que los test fallen, porque están esperando el texto original “Hello, tutorial-angular” y sin embargo ahora se está mostrando “¡Hola, mundo!”.  </p>
+      <p>Para ejecutar los test, basta con ir a la terminal y ejecutar el comando:</p>
+      <pre><code>npm test</code></pre>
+      <p>Veremos una salida como esta:</p>
+      <figure>
+        <img src="capturas/07_test_fallando.png"
+             alt="Test fallando" />
+        <figcaption>Test fallando.</figcaption>
+      </figure>
+      <p>Debemos pues corregir el test, para ello, vamos al fichero <code>app.spec.ts</code> y cambiamos el texto “Hello, tutorial-angular” de la línea 22 por “¡Hola, mundo!”:  </p>
+      <pre><code>expect(compiled.querySelector('h1')?.textContent).toContain('¡Hola, mundo!');</code></pre>
+      <p>Y volvemos a ejecutar los test para comprobar que ahora están en verde:</p>
+      <figure>
+        <img src="capturas/08_test_verde.png"
+             alt="Test en verde" />
+        <figcaption>Test en verde.</figcaption>
+      </figure>
+    </section>
+
+    <section id="usando-el-framework">
+      <h2>Utilización del framework. Creando nuestro propio componente</h2>
+      <p>Ahora vamos a crear nuestro propio componente, una lista de tareas con su propia plantilla.</p>
+
+      <h3>1. Generar el componente</h3>
+      <p>Con la ruta en la terminal dentro de <code>tutorial-angular</code> ejecutamos:  </p>
+      <pre><code>ng generate component lista-tareas</code></pre>
+      <p>Angular nos creará los archivos en <code>src/app/lista-tareas</code>. La clase será <code>lista-tareas.ts</code> y la plantilla <code>lista-tareas.hml</code>.  </p>
+
+      <h3>2. Creamos tareas de ejemplo</h3>
+      <p>En lista-tareas.ts ampliamos la clase ListaTareas para que quede así:  </p>
+      <pre><code [textContent]="ejemplos.listaTareas"></code></pre>
+      <p>Ahora vamos a la plantilla (lista-tareas.html) y mediante un bucle, mostramos la lista de tareas. Por cada elemento, mostramos una etiqueta <code>li</code></p>
+      <pre><code [textContent]="ejemplos.bucleTareas"></code></pre>
+
+      <h3>3. Mostramos nuestra lista en la página</h3>
+      <p>Volvemos al fichero app.ts y hacemos el import de nuestro componente justo después del angular/core:</p>
+      <pre><code [textContent]="ejemplos.mostrarLista"></code></pre>
+      <p>Por último, dentro de @Component, añadimos ListaTareas al import, así Angular sabrá que la plantilla principal puede usar ese componente:</p>
+      <pre><code [textContent]="ejemplos.mostrarLista2"></code></pre>
+      <p>Ahora ya podemos ir a nuestro <code>app.hml</code> para añadir la etiqueta que mostrará la lista de tareas. Nuestro main quedará así:</p>
+      <pre><code [textContent]="ejemplos.mostrarLista3"></code></pre>
+      <p>Y visualmente será algo parecido a esto:</p>
+      <figure>
+        <img src="capturas/09_lista.png"
+             alt="Lista de tareas" />
+        <figcaption>Lista de tareas.</figcaption>
+      </figure>
+      <p>Para que quede un poco mejor, podemos también ajustar el css de <code>app.html</code>, buscamos el estilo de <code>main</code> y añadimos <code>flex-direction: column;</code> ya que está usando <code>flex;</code>:</p>
+      <pre><code [textContent]="ejemplos.estiloLista"></code></pre>
+      <p>ahora se vería de esta forma:</p>
+      <figure>
+        <img src="capturas/10_estilo_lista.png"
+             alt="Lista de tareas mejorada" />
+        <figcaption>Lista de tareas mejorada.</figcaption>
+      </figure>
+
+      <h3>4. Botón y campo de texto para agregar tareas</h3>
+      <p>Para este paso tenemos que añadir un formulario a nuestro componente para que Angular actualice la lista cada vez que agreguemos una tarea nueva.</p>
+      <p>Primero tenemos que añadir el campo y el botón a <code>lista-tareas.html</code>, la plantilla quedará de esta forma:</p>
+      <pre><code [textContent]="ejemplos.botonLista"></code></pre>
+      <p>Ahora tenemos que modificar nuestro <code>lista-tareas.ts</code> para poder guardar la nueva tarea. Importante, modificar el import para añadir también <code>signal</code>. Este sería el contenido completo de <code>lista-tareas.ts</code>:</p>
+      <pre><code [textContent]="ejemplos.guardarTarea"></code></pre>
+      <p>Para evitar que el navegador recargue la página entera usamos <code>preventDefault()</code>. También nos aseguramos de que el texto tenga contenido y eliminamos espacios sobrantes con <code>trim()</code>.</p>
+      <p>Probamos ahora nuestro componente:</p>
+      <figure>
+        <img src="capturas/11_agregar.png"
+             alt="Botón agrega tarea" />
+        <figcaption>Botón agregar tarea.</figcaption>
+      </figure>
+      <p>Al pulsar “Agregar”, el elemento se añade a la lista:</p>
+      <figure>
+        <img src="capturas/12_agregada.png"
+             alt="Tarea agregada" />
+        <figcaption>Tarea agregada.</figcaption>
+      </figure>
+      <p>Nota: no tenemos persistencia, al recargar la página, volverán a aparecer de nuevo solo los dos elementos que tenemos hardcodeados.</p>
+
+      <h3>5. Check de elemento completado</h3>
+      <p>Como último apartado de nuestro tutorial, vamos a añadir un campo a cada tarea que indique si está o no completada, este campo hará que aparezca un chech box en cada tarea, marca o desmarcado en función de si la tarea está terminada o no. </p>
+      <p>Vamos a <code>lista-tareas.ts</code> y añadimos <code>completada: false</code> a las tareas iniciales:  </p>
+    </section>
+
+    <section id="demo" aria-label="Demostración interactiva">
+      <app-lista-tareas></app-lista-tareas>
+    </section>
+  </article>
+</main>

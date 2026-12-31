@@ -1,0 +1,27 @@
+<section>
+  <h2>Lista de tareas</h2>
+
+  <form (submit)="agregarTarea($event, campoTarea)">
+    <label>
+      Nueva tarea
+      <input #campoTarea type="text" required />
+    </label>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <ul>
+    @for (tarea of tareas(); track tarea.id) {
+      <li>
+        <label>
+            <input
+            #casilla
+            type="checkbox"
+            [checked]="tarea.completada"
+            (change)="cambiarEstado(tarea.id, casilla.checked)"
+            />
+            {{ tarea.texto }}
+        </label>
+      </li>
+    }
+  </ul>
+</section>
