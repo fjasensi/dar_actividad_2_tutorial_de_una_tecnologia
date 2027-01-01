@@ -17,6 +17,7 @@
         <li><a href="#hello-world">Nuestro "Hello World"</a></li>
         <li><a href="#usando-el-framework">Utilización del framework. Creando nuestro propio componente</a></li>
         <li><a href="#demo">Demostración</a></li>
+        <li><a href="#conclusion">Conclusión</a></li>
       </ul>
     </nav>
 
@@ -77,7 +78,7 @@ npm --version</code></pre>
       <p>y veremos algo como esto:</p>
       <figure>
         <img src="capturas/02_version-angular-cli.png"
-             alt="Terminal con Angular CLI 22.2.0" />
+             alt="Terminal con Angular CLI 22.3.2" />
         <figcaption>Versión de Angular CLI instalada en el equipo de ejemplo.</figcaption>
       </figure>
     </section>
@@ -94,7 +95,7 @@ npm --version</code></pre>
         <li><code>--routing=false</code>: Genera una sola página, como estamos haciendo un tutorial interactivo, de momento no necesitamos más</li>
         <li><code>--ssr=false</code>: Desactiva la configuración de renderizado en servidor</li>
         <li><code>--ai-config=none</code>: No genera configuración para asistentes de IA</li>
-        <li><code>--interactive=false</code>: Para el resto de opciones, usa false por defecto</li>
+        <li><code>--interactive=false</code>: Omite las preguntas de configuración del proyecto y aplica valores por defecto</li>
       </ul>
       <p>Al ejecutar el comando, nos preguntará si queremos habilitar el auto completado y si queremos enviar datos de uso anónimos, en mi caso, he respondido sí a la primera y No a la segunda.</p>
       <p>Justo después instalará todas las dependencias, cuando termine, entramos a la carpeta que acaba de crear y arrancamos el servidor de desarrollo:</p>
@@ -135,7 +136,7 @@ npm start</code></pre>
       </figure>
 
       <h3>Los test ahora van a fallar</h3>
-      <p>Como hemos comentado al principio, Angular nos permite tener test y ejecutarlos. Al cambiar el contenido de <code>app.hml</code> hemos hecho que los test fallen, porque están esperando el texto original “Hello, tutorial-angular” y sin embargo ahora se está mostrando “¡Hola, mundo!”.  </p>
+      <p>Como hemos comentado al principio, Angular nos permite tener test y ejecutarlos. Al cambiar el contenido de <code>app.html</code> hemos hecho que los test fallen, porque están esperando el texto original “Hello, tutorial-angular” y sin embargo ahora se está mostrando “¡Hola, mundo!”.  </p>
       <p>Para ejecutar los test, basta con ir a la terminal y ejecutar el comando:</p>
       <pre><code>npm test</code></pre>
       <p>Veremos una salida como esta:</p>
@@ -161,7 +162,7 @@ npm start</code></pre>
       <h3>1. Generar el componente</h3>
       <p>Con la ruta en la terminal dentro de <code>tutorial-angular</code> ejecutamos:  </p>
       <pre><code>ng generate component lista-tareas</code></pre>
-      <p>Angular nos creará los archivos en <code>src/app/lista-tareas</code>. La clase será <code>lista-tareas.ts</code> y la plantilla <code>lista-tareas.hml</code>.  </p>
+      <p>Angular nos creará los archivos en <code>src/app/lista-tareas</code>. La clase será <code>lista-tareas.ts</code> y la plantilla <code>lista-tareas.html</code>.  </p>
 
       <h3>2. Creamos tareas de ejemplo</h3>
       <p>En lista-tareas.ts ampliamos la clase ListaTareas para que quede así:  </p>
@@ -174,7 +175,7 @@ npm start</code></pre>
       <pre><code [textContent]="ejemplos.mostrarLista"></code></pre>
       <p>Por último, dentro de @Component, añadimos ListaTareas al import, así Angular sabrá que la plantilla principal puede usar ese componente:</p>
       <pre><code [textContent]="ejemplos.mostrarLista2"></code></pre>
-      <p>Ahora ya podemos ir a nuestro <code>app.hml</code> para añadir la etiqueta que mostrará la lista de tareas. Nuestro main quedará así:</p>
+      <p>Ahora ya podemos ir a nuestro <code>app.html</code> para añadir la etiqueta que mostrará la lista de tareas. Nuestro main quedará así:</p>
       <pre><code [textContent]="ejemplos.mostrarLista3"></code></pre>
       <p>Y visualmente será algo parecido a esto:</p>
       <figure>
@@ -235,6 +236,12 @@ npm start</code></pre>
       <h2>Demostración</h2>
       <p>En esta sección podemos ver el resultado final de nuestro tutorial, una lista de tareas que podemos ir completando y agregando nuevas. No hay persistencia, así que al recargar la página, volverá a su estado inicial.</p>
       <app-lista-tareas></app-lista-tareas>
+    </section>
+
+    <section id="conclusion">
+      <h2>Conclusión</h2>
+      <p>En este tutorial hemos preparado el entorno con Node.js y npm, instalado Angular CLI y ejecutado nuestro primer proyecto. A partir de un "Hola Mundo", hemos creado un componente con su propia plantilla y lo hemos integrado en la página principal.</p>
+      <p>La lista de tareas nos ha permitido ver cómo se conectan los datos con la interfaz. Hemos usando la interpolación para mostrar texto, eventos para añadir y marcar tareas, y signals para actualizar la lista cuando cambian los datos. El ejemplo es introductorio y guarda las tareas en memoria mientras la página esté abierta. Al recargarla, la lista vuelve a su estado inicial.</p>
     </section>
   </article>
 </main>
