@@ -210,10 +210,26 @@ npm start</code></pre>
 
       <h3>5. Check de elemento completado</h3>
       <p>Como último apartado de nuestro tutorial, vamos a añadir un campo a cada tarea que indique si está o no completada, este campo hará que aparezca un chech box en cada tarea, marca o desmarcado en función de si la tarea está terminada o no. </p>
-      <p>Vamos a <code>lista-tareas.ts</code> y añadimos <code>completada: false</code> a las tareas iniciales:  </p>
+      <p>Vamos a <code>lista-tareas.ts</code> y añadimos <code>completada: false</code> a las tareas iniciales:</p>
+      <pre><code [textContent]="ejemplos.listaCompleta"></code></pre>
+      <p>Dentro de “agregarTarea” también tenemos que añadir el campo para cuando se cree una tarea nueva:</p>
+      <pre><code [textContent]="ejemplos.nuevaTarea"></code></pre>
+      <p>En el mismo fichero y dentro de la clase ListaTareas, tenemos que añadir un nuevo método que nos permita gestionar los cambios de estado:</p>
+      <pre><code [textContent]="ejemplos.cambiarEstado"></code></pre>
+      <p>La instrucción <code>map</code> crea una lista nueva y solo cambia el campo “completada” a la tarea con id coincidente.</p>
+      <p>Ahora vamos a <code>lista-tareas.html</code> para mostrar la casilla en cada tarea. Tenemos que cambiar la etiqueta <code>li</code> completa que está dentro del for, ya que, a parte de mostrar el check, tenemos que hacerlo funcional para cuando se marque o desmarque:</p>
+      <pre><code [textContent]="ejemplos.casillaTarea"></code></pre>
+      <p>Esto sería lo que veríamos después de añadir varias tareas nuevas y marcar y desmarcar varias veces una existente, de esta forma comprobamos que la tarea se queda con completada = true y no cambia cuando añadimos una tarea nueva:</p>
+      <figure>
+        <img src="capturas/13_tareas_final.png"
+             alt="Tareas completadas" />
+        <figcaption>Tarea completadas.</figcaption>
+      </figure>
     </section>
 
     <section id="demo" aria-label="Demostración interactiva">
+      <h2>Demostración</h2>
+      <p>En esta sección podemos ver el resultado final de nuestro tutorial, una lista de tareas que podemos ir completando y agregando nuevas. No hay persistencia, así que al recargar la página, volverá a su estado inicial.</p>
       <app-lista-tareas></app-lista-tareas>
     </section>
   </article>

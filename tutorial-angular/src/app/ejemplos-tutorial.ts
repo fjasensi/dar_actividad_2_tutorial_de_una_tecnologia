@@ -101,4 +101,31 @@ export class ListaTareas {
     campoTarea.focus();
   }
 }`,
+    listaCompleta: `protected readonly tareas = signal([
+    { id: 1, texto: 'Instalar Angular CLI', completada: false },
+    { id: 2, texto: 'Crear el primer componente', completada: false },
+  ]);`,
+    nuevaTarea: `const nuevaTarea = { id: this.siguienteId, texto, completada: false };`,
+    cambiarEstado: `protected cambiarEstado(id: number, completada: boolean): void {
+  this.tareas.update(tareas =>
+    tareas.map(tarea =>
+      tarea.id === id ? { ...tarea, completada } : tarea,
+    ),
+  );
+}`,
+    casillaTarea: `<ul>
+    @for (tarea of tareas(); track tarea.id) {
+      <li>
+        <label>
+            <input
+            #casilla
+            type="checkbox"
+            [checked]="tarea.completada"
+            (change)="cambiarEstado(tarea.id, casilla.checked)"
+            />
+            {{ tarea.texto }}
+        </label>
+      </li>
+    }
+ </ul>`,
 };
