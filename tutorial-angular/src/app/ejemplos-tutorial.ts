@@ -1,9 +1,9 @@
 export const ejemplosTutorial = {
     instalarCli: 'npm install -g @angular/cli@22',
-    holaMundo: `<main>
+holaMundo: `<main>
     <h1>¡Hola, mundo!</h1>
     <p>Mi primer proyecto se llama {{ title() }}.</p>
-    </main>`,
+</main>`,
     componentePrincipal: `@Component({
   imports: [],
   selector: 'app-root',

@@ -15,4 +15,24 @@ img {
 
 pre {
   overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid #432e55;
+  border-radius: 0.75rem;
+  background: #20172d;
+  color: #f7f3ff;
+  font: 0.9rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+pre code {
+  font: inherit;
+}
+
+p code,
+li code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: #f5eaf4;
+  color: #691e52;
+  font-size: 0.9em;
 }
